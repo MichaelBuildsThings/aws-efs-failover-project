@@ -80,6 +80,20 @@ This line goes at the end of `/etc/fstab`:
 3. Ran the game from `/mnt/efs/fs1/arcade`. It worked.
 4. Started the original server again. It came back on the same Elastic IP, and EFS mounted by itself.
 
+I ran the test again to take these screenshots. IDs and IP addresses are blacked out.
+
+**The original server (Main Instance, us-east-1a) is stopped. The other three are running.**
+
+![EC2 instance list: Main Instance in us-east-1a is stopped, and arcade1b, arcade1c and arcade1d are running](1a-stopped.png)
+
+**The original server can't be reached, but the game files are still there from another zone.** On the right, SSH to the original server times out. On the left, arcade1d has EFS mounted and shows the whole `arcade` folder.
+
+![Right: SSH to the original server times out. Left: arcade1d lists the game files on EFS](1a-down-1d-working.png)
+
+**The game running on arcade1d, in us-east-1d.**
+
+<img src="game-running-1d.png" alt="Star Trail, a snake-style terminal game, running on arcade1d with a score of 10">
+
 ## Problems I ran into
 
 | Problem | Cause | Fix |
